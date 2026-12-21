@@ -805,8 +805,8 @@
             "object_types": [
                 "node",
                 "way",
-                "relation",
-                "area"
+                "area",
+                "relation"
             ],
             "description": "Added by \"Is this stop illuminated at night?\" question."
         },
@@ -816,8 +816,8 @@
             "object_types": [
                 "node",
                 "way",
-                "relation",
-                "area"
+                "area",
+                "relation"
             ],
             "description": "Added by \"Is this stop illuminated at night?\" question."
         },
