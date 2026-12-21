@@ -107,27 +107,13 @@ class TagInfoObject:
         t["description"] = description
         self.data["tags"].append(t)
 
-    def get_question_description(self, questions):
-        # This function takes a list of questions and returns a description for taginfo for them
-        # "Translate" the questions
-        global openstop
-        for i in range(len(questions)):
-            questions[i] = openstop.get_string_from_arb_key(questions[i])
-        # if there is only one question, return the description
-        if len(questions) == 1:
-            return "Added by \"" + questions[0] + "\" question."
-        # if there are multiple questions, return the descriptions separated by a comma
-        else:
-            description = "Added by "
-            # get the next-to-last element of the list questions
-            nexttolast = questions[-2]
-            for question in questions:
-                if question == nexttolast:
-                    description += "\"" + question + "\" and \"" + questions[-1] + "\" questions."
-                    break
-                else:
-                    description += "\"" + question + "\", "
-            return description
+def get_question_description(self, questions):
+    # Translate without modifying the caller's list
+    names = [openstop.get_string_from_arb_key(q) for q in questions]
+    quoted = [f'"{n}"' for n in names]
+    if len(quoted) == 1:
+        return f"Added by {quoted[0]} question."
+    return f"Added by {', '.join(quoted[:-1])} and {quoted[-1]} questions."
 
     def questions_for_tags_to_taginfo(self):
         for combikey, data in self.questions_for_tags.items():
