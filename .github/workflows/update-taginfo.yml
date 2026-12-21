@@ -1,5 +1,6 @@
 name: generate-taginfo
 on:
+    workflow_dispatch:
     push:
     schedule:
         - cron: '0 0 * * *'
@@ -7,17 +8,17 @@ jobs:
     build:
         runs-on: ubuntu-latest
         steps:
-          - name: checkout repo content
-            uses: actions/checkout@v3
-          - name: setup python
-            uses: actions/setup-python@v4
+          - name: Checkout repository
+            uses: actions/checkout@v7
+          - name: Setup Python
+            uses: actions/setup-python@v7
             with:
-              python-version: '3.9.16'
-          - name: setup requests
+              python-version: '3.15.3'
+          - name: Setup requests
             run: pip install requests
-          - name: execute py script
+          - name: Execute Python script
             run: python generate-taginfo.py
-          - name: commit files
+          - name: Commit files
             run: |
               git config --local user.email "action@github.com"
               git config --local user.name "GitHub Action"
